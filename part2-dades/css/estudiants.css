@@ -1,0 +1,103 @@
+/*
+  Estils propis per presentar els resultats dels exercicis.
+  Els estils generals de la interfície es mantenen a style.css.
+*/
+
+/* 1. Títol de cada resultat */
+.res-titol {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  border-left: 5px solid #b45309;
+  padding-left: .6rem;
+}
+
+/* 2. Xifra gran per al total */
+.res-xifra {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #b45309;
+}
+
+/* 3. Text explicatiu */
+.res-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* 4. Valor destacat dins el text */
+.res-destacat {
+  background: #fef3c7;
+  color: #92400e;
+  padding: .1rem .4rem;
+  border-radius: 6px;
+}
+
+/* 5. Taula de recompte per dia */
+.res-taula {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.res-taula th,
+.res-taula td {
+  padding: .5rem .7rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.res-taula th {
+  background: #1f2937;
+  color: #fff;
+}
+
+/* 6. Fila del dia màxim */
+.res-taula .res-max {
+  background: #fef3c7;
+  font-weight: 700;
+}
+
+/* 7. Llista de districtes amb barra proporcional */
+.res-llista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .5rem;
+}
+
+.res-llista li {
+  display: grid;
+  grid-template-columns: 14rem 1fr 4.5rem;
+  align-items: center;
+  gap: .7rem;
+}
+
+.res-barra {
+  height: .9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #b45309);
+}
+
+.res-llista strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.res-desconegut .res-nom {
+  font-style: italic;
+  color: #6b7280;
+}
+
+@media (max-width: 600px) {
+  .res-llista li {
+    grid-template-columns: 1fr auto;
+  }
+  .res-barra {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

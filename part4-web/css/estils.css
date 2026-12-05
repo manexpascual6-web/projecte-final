@@ -1,0 +1,211 @@
+/* Part 4 · Cel Fosc BCN — estils propis */
+
+:root {
+  --nit: #070b1f;
+  --blau: #121a3d;
+  --blau-clar: #1e2a5e;
+  --text: #e9edff;
+  --suau: #aab4de;
+  --or: #f5c84c;
+  --lila: #8b7cf6;
+  --radi: 16px;
+  --amplada: 1100px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--nit);
+}
+
+img, svg { max-width: 100%; display: block; }
+
+a { color: var(--or); }
+
+.contenidor { width: min(var(--amplada), 100% - 2rem); margin-inline: auto; }
+
+/* ---------- Capçalera i menú ---------- */
+.capcalera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(7, 11, 31, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--blau-clar);
+}
+
+.capcalera .contenidor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: .8rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.logo img { width: 36px; height: 36px; }
+
+.menu ul { list-style: none; display: flex; gap: .3rem; margin: 0; padding: 0; }
+
+.menu a {
+  display: block;
+  padding: .5rem .9rem;
+  border-radius: 999px;
+  color: var(--suau);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background .2s, color .2s;
+}
+.menu a:hover, .menu a:focus-visible { background: var(--blau-clar); color: var(--text); }
+.menu a[aria-current="page"] { background: var(--or); color: #1b1300; }
+
+.boto-menu {
+  display: none;
+  background: none;
+  border: 2px solid var(--blau-clar);
+  color: var(--text);
+  border-radius: 10px;
+  padding: .4rem .7rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ---------- Portada ---------- */
+.heroi {
+  padding: 6rem 0 5rem;
+  background:
+    radial-gradient(circle at 15% 25%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 80% 15%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 60% 70%, rgba(255,255,255,.7) 1px, transparent 2px),
+    radial-gradient(ellipse at 70% 120%, #3b2a8a 0%, transparent 60%),
+    linear-gradient(180deg, #050816, var(--blau));
+  background-size: 140px 140px, 220px 220px, 180px 180px, cover, cover;
+}
+
+.heroi .contenidor { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; }
+
+.etiqueta {
+  display: inline-block;
+  color: var(--or);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin: .4rem 0 1rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 0; }
+
+.subtitol { color: var(--suau); font-size: 1.15rem; max-width: 38rem; }
+
+.boto {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .8rem 1.4rem;
+  border-radius: 999px;
+  background: var(--or);
+  color: #1b1300;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .2s;
+}
+.boto:hover { transform: translateY(-2px); }
+
+.seccio { padding: 4rem 0; }
+.seccio.alterna { background: var(--blau); }
+
+.capcalera-pagina { padding: 4rem 0 2rem; background: linear-gradient(180deg, #050816, var(--blau)); }
+
+/* ---------- Targetes ---------- */
+.graella {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+
+.targeta {
+  background: var(--blau-clar);
+  border: 1px solid #2c3a7a;
+  border-radius: var(--radi);
+  padding: 1.4rem;
+  transition: transform .2s, border-color .2s;
+}
+.targeta:hover { transform: translateY(-4px); border-color: var(--lila); }
+.targeta h3 { margin-top: 0; }
+.targeta .icona { font-size: 2rem; }
+.targeta[hidden] { display: none; }
+
+.xip {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  background: rgba(139, 124, 246, .25);
+  color: #cfc8ff;
+}
+
+/* ---------- Filtre d'objectes ---------- */
+.filtres { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.filtres button {
+  border: 2px solid var(--blau-clar);
+  background: transparent;
+  color: var(--suau);
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filtres button[aria-pressed="true"] { background: var(--lila); border-color: var(--lila); color: #fff; }
+.recompte { color: var(--suau); }
+
+/* ---------- Escala de Bortle ---------- */
+.escala { list-style: none; padding: 0; display: grid; gap: .4rem; }
+.escala li { padding: .6rem 1rem; border-radius: 10px; color: #fff; }
+
+/* ---------- Preguntes freqüents ---------- */
+.faq-pregunta {
+  width: 100%;
+  text-align: left;
+  background: var(--blau-clar);
+  color: var(--text);
+  border: 0;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  margin-top: .6rem;
+}
+.faq-pregunta::after { content: "+"; color: var(--or); }
+.faq-pregunta[aria-expanded="true"]::after { content: "−"; }
+.faq-resposta { padding: .2rem 1.2rem 1rem; color: var(--suau); }
+
+/* ---------- Peu ---------- */
+footer { border-top: 1px solid var(--blau-clar); padding: 2rem 0; color: var(--suau); font-size: .9rem; }
+
+/* ---------- Adaptació a pantalles petites ---------- */
+@media (max-width: 760px) {
+  .boto-menu { display: block; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--nit); border-bottom: 1px solid var(--blau-clar); }
+  .menu.obert { display: block; }
+  .menu ul { flex-direction: column; padding: 1rem; }
+  .heroi { padding: 3.5rem 0; }
+  .heroi .contenidor { grid-template-columns: 1fr; }
+  .heroi img { max-width: 220px; margin-inline: auto; }
+}

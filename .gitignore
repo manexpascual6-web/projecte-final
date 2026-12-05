@@ -1,0 +1,3 @@
+# Dades pesants: el CSV es descarrega d Open Data BCN
+*.csv
+.DS_Store

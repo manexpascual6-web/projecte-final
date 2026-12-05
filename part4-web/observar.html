@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia d'objectes celestes visibles des de Barcelona.">
+  <title>Què observar | Cel Fosc BCN</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estils.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="capcalera">
+    <div class="contenidor">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt=""> Cel Fosc BCN</a>
+      <button class="boto-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Obre el menú">☰</button>
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
+        <ul>
+        <li><a href="index.html">Inici</a></li>
+        <li><a href="observar.html" aria-current="page">Què observar</a></li>
+        <li><a href="contaminacio.html">Contaminació lumínica</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="capcalera-pagina">
+      <div class="contenidor">
+        <span class="etiqueta">Guia d'observació</span>
+        <h1>Què podem observar des de Barcelona?</h1>
+        <p class="subtitol">Malgrat la contaminació lumínica, molts objectes són visibles a ull nu o amb uns prismàtics. Filtra'ls per tipus.</p>
+      </div>
+    </section>
+
+    <section class="seccio">
+      <div class="contenidor">
+        <div class="filtres" role="group" aria-label="Filtra per tipus d'objecte">
+          <button type="button" data-filtre="tots" aria-pressed="true">Tots</button>
+          <button type="button" data-filtre="planeta" aria-pressed="false">Planetes</button>
+          <button type="button" data-filtre="estrella" aria-pressed="false">Estrelles i constel·lacions</button>
+          <button type="button" data-filtre="esdeveniment" aria-pressed="false">Esdeveniments</button>
+        </div>
+        <p class="recompte" id="recompte" aria-live="polite"></p>
+
+        <div class="graella" id="objectes">
+          <article class="targeta" data-tipus="planeta">
+            <span class="xip">Planeta</span>
+            <h3>Júpiter</h3>
+            <p>El planeta més gran. Amb prismàtics es veuen les seves quatre llunes galileanes com a puntets alineats.</p>
+          </article>
+          <article class="targeta" data-tipus="planeta">
+            <span class="xip">Planeta</span>
+            <h3>Saturn</h3>
+            <p>Brilla amb un to groguenc. Amb un telescopi petit ja se'n distingeixen els anells.</p>
+          </article>
+          <article class="targeta" data-tipus="planeta">
+            <span class="xip">Planeta</span>
+            <h3>Venus</h3>
+            <p>L'«estel del vespre»: l'objecte més brillant després de la Lluna, visible al capvespre o a l'alba.</p>
+          </article>
+          <article class="targeta" data-tipus="estrella">
+            <span class="xip">Constel·lació</span>
+            <h3>Orió</h3>
+            <p>La constel·lació de l'hivern per excel·lència: tres estrelles alineades formen el seu cinturó.</p>
+          </article>
+          <article class="targeta" data-tipus="estrella">
+            <span class="xip">Constel·lació</span>
+            <h3>Óssa Major</h3>
+            <p>El «carro» és visible tot l'any i serveix per trobar l'estrella Polar i orientar-se cap al nord.</p>
+          </article>
+          <article class="targeta" data-tipus="estrella">
+            <span class="xip">Estrella</span>
+            <h3>Sírius</h3>
+            <p>L'estrella més brillant del cel nocturn, a la constel·lació del Ca Major.</p>
+          </article>
+          <article class="targeta" data-tipus="esdeveniment">
+            <span class="xip">Esdeveniment</span>
+            <h3>Perseids (agost)</h3>
+            <p>La pluja d'estels més popular. Lluny de les llums de la ciutat se'n poden veure desenes per hora.</p>
+          </article>
+          <article class="targeta" data-tipus="esdeveniment">
+            <span class="xip">Esdeveniment</span>
+            <h3>Gemínids (desembre)</h3>
+            <p>Una de les pluges d'estels més intenses de l'any, ideal per a les nits fredes d'hivern.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="contenidor">
+      <p>Cel Fosc BCN · Projecte final PAI 2026–2027 · Grau de Gestió de Ciutats Intel·ligents i Sostenibles (UAB)</p>
+      <p>Versió feta a mà amb HTML, CSS i JavaScript. Versió CMS: WordPress.com.</p>
+    </div>
+  </footer>
+</body>
+</html>

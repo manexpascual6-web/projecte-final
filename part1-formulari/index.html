@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscripció a les nits d'observació | Cel Fosc BCN</title>
+  <link rel="stylesheet" href="css/formulari.css">
+  <script src="js/formulari.js" defer></script>
+</head>
+<body>
+  <main class="targeta">
+    <header>
+      <p class="etiqueta">Part 1 · Formulari i validacions</p>
+      <h1>Inscripció a les nits d'observació</h1>
+      <p class="intro">Apunta't a una sessió d'observació astronòmica. Omple els camps en ordre:
+        no podràs passar al següent fins que l'anterior sigui correcte.</p>
+    </header>
+
+    <form id="formulari" novalidate>
+      <div class="camp">
+        <label for="nom">Nom i cognoms</label>
+        <input type="text" id="nom" name="nom" autocomplete="name" placeholder="p. ex. Laia Puig Soler">
+        <p class="missatge" id="error-nom" aria-live="polite"></p>
+      </div>
+
+      <div class="camp">
+        <label for="edat">Rang d'edat</label>
+        <select id="edat" name="edat">
+          <option value="">Selecciona una opció</option>
+          <option value="0-17">0–17</option>
+          <option value="18-25">18–25</option>
+          <option value="26-40">26–40</option>
+          <option value="41-55">41–55</option>
+          <option value="56-65">56–65</option>
+          <option value="65+">Més de 65</option>
+        </select>
+        <p class="missatge" id="error-edat" aria-live="polite"></p>
+      </div>
+
+      <div class="camp">
+        <label for="cp">Codi postal</label>
+        <input type="text" id="cp" name="cp" inputmode="numeric" maxlength="5" placeholder="08001">
+        <p class="missatge" id="error-cp" aria-live="polite"></p>
+      </div>
+
+      <div class="camp">
+        <label for="correu">Correu electrònic</label>
+        <input type="email" id="correu" name="correu" autocomplete="email" placeholder="nom@exemple.cat">
+        <p class="missatge" id="error-correu" aria-live="polite"></p>
+      </div>
+
+      <div class="camp">
+        <label for="contrasenya">Contrasenya</label>
+        <div class="amb-boto">
+          <input type="password" id="contrasenya" name="contrasenya" autocomplete="new-password">
+          <button type="button" class="mostra" data-objectiu="contrasenya" aria-label="Mostra la contrasenya">Mostra</button>
+        </div>
+        <p class="ajuda">Mínim 8 caràcters, una majúscula, una minúscula, dos dígits i un signe (! @ # $ % &amp; ?).</p>
+        <p class="missatge" id="error-contrasenya" aria-live="polite"></p>
+      </div>
+
+      <div class="camp">
+        <label for="confirmacio">Confirma la contrasenya</label>
+        <div class="amb-boto">
+          <input type="password" id="confirmacio" name="confirmacio" autocomplete="new-password">
+          <button type="button" class="mostra" data-objectiu="confirmacio" aria-label="Mostra la confirmació">Mostra</button>
+        </div>
+        <p class="missatge" id="error-confirmacio" aria-live="polite"></p>
+      </div>
+
+      <div class="camp camp-check">
+        <input type="checkbox" id="privacitat" name="privacitat">
+        <label for="privacitat">Accepto la política de privacitat i el tractament de les meves dades.</label>
+        <p class="missatge" id="error-privacitat" aria-live="polite"></p>
+      </div>
+
+      <div class="botons">
+        <button type="reset" id="esborrar" class="secundari">Esborrar</button>
+        <button type="submit" id="enviar" class="principal">Enviar</button>
+      </div>
+    </form>
+
+    <section id="resum" class="resum" hidden aria-live="polite"></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* Part 1 · Estils del formulari (tema: cel nocturn) */
+
+:root {
+  --fons: #0b1026;
+  --targeta: #141b3d;
+  --text: #e8ecff;
+  --suau: #a9b3e0;
+  --accent: #f5c84c;
+  --correcte: #4ade80;
+  --error: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+/* 1. Fons de cel estrellat amb degradat */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,255,255,.8) 1px, transparent 2px),
+    radial-gradient(circle at 70% 40%, rgba(255,255,255,.6) 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgba(255,255,255,.7) 1px, transparent 2px),
+    linear-gradient(160deg, #050816, var(--fons) 50%, #1d1450);
+  background-size: 180px 180px, 240px 240px, 300px 300px, cover;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+/* 2. Targeta central amb ombra */
+.targeta {
+  width: min(560px, 100%);
+  background: var(--targeta);
+  border: 1px solid #2a3570;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+}
+
+.etiqueta {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .75rem;
+  margin: 0;
+}
+
+h1 { margin: .3rem 0 .5rem; font-size: 1.6rem; }
+.intro, .ajuda { color: var(--suau); font-size: .9rem; }
+
+.camp { margin-bottom: 1.1rem; }
+
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+
+/* 3. Camps d'entrada uniformes */
+input[type="text"], input[type="email"], input[type="password"], select {
+  width: 100%;
+  padding: .7rem .8rem;
+  border-radius: 10px;
+  border: 2px solid #2f3b7a;
+  background: #0e1430;
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 200, 76, .25);
+}
+
+/* 4. Estat vàlid / invàlid de cada camp */
+.camp.valid input, .camp.valid select { border-color: var(--correcte); }
+.camp.invalid input, .camp.invalid select { border-color: var(--error); }
+.missatge { color: var(--error); font-size: .85rem; margin: .3rem 0 0; min-height: 1em; }
+
+/* 5. Camps bloquejats fins que l'anterior és correcte */
+.camp.bloquejat { opacity: .4; }
+input:disabled, select:disabled, button:disabled { cursor: not-allowed; }
+
+.amb-boto { display: flex; gap: .5rem; }
+
+.camp-check { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: start; }
+.camp-check label { font-weight: 400; }
+.camp-check .missatge { grid-column: 1 / -1; }
+input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+
+/* 6. Botons */
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: .7rem 1.2rem;
+  font-weight: 700;
+  font-size: .95rem;
+  cursor: pointer;
+}
+.mostra { background: #2a3570; color: var(--text); }
+.botons { display: flex; justify-content: flex-end; gap: .8rem; margin-top: 1.5rem; }
+.principal { background: var(--accent); color: #1b1300; }
+.principal:disabled { background: #5a5236; color: #9a8f6a; }
+.secundari { background: transparent; color: var(--suau); border: 2px solid #2f3b7a; }
+
+/* 7. Resum final */
+.resum {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  border-radius: 12px;
+  background: rgba(74, 222, 128, .1);
+  border: 1px solid var(--correcte);
+}
+.resum h2 { margin-top: 0; font-size: 1.1rem; color: var(--correcte); }
+.resum dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; margin: 0; }
+.resum dt { color: var(--suau); }
+.resum dd { margin: 0; }
+
+@media (max-width: 480px) {
+  .targeta { padding: 1.3rem; }
+  .botons { flex-direction: column-reverse; }
+}
