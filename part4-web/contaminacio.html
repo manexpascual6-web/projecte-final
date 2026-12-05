@@ -7,9 +7,12 @@
   <title>Contaminació lumínica | Cel Fosc BCN</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estils.css">
+  <script src="js/cel.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <div class="fons-nebulosa" aria-hidden="true"></div>
+  <canvas id="cel" aria-hidden="true"></canvas>
   <header class="capcalera">
     <div class="contenidor">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt=""> Cel Fosc BCN</a>
@@ -26,55 +29,58 @@
   </header>
   <main>
     <section class="capcalera-pagina">
-      <div class="contenidor">
+      <div class="contenidor revela">
         <span class="etiqueta">Sostenibilitat</span>
-        <h1>Contaminació lumínica</h1>
+        <h1><span class="degradat">Contaminació lumínica</span></h1>
         <p class="subtitol">És l'excés de llum artificial cap al cel. Fa que a Barcelona només es vegin unes poques desenes d'estrelles, quan en un cel fosc se'n poden veure milers.</p>
       </div>
     </section>
 
     <section class="seccio">
       <div class="contenidor">
-        <h2>L'escala de Bortle</h2>
-        <p>Mesura la foscor del cel de l'1 (cel perfectament fosc) al 9 (centre de ciutat).</p>
-        <ol class="escala">
-          <li style="background:#0b1a3a">1–2 · Cel fosc: es veu la Via Làctia amb detall (Pirineu, Montsec).</li>
-          <li style="background:#24326b">3–4 · Cel rural: Via Làctia visible, llum de pobles a l'horitzó.</li>
-          <li style="background:#5a4a8a">5–6 · Cel suburbà: només les estrelles principals.</li>
-          <li style="background:#a3622f">7–8 · Cel urbà: el cel té un to taronja grisós.</li>
-          <li style="background:#c0392b">9 · Centre de ciutat: amb prou feines es veuen la Lluna i els planetes.</li>
-        </ol>
+        <h2 class="revela">Simulador: apaga i encén la ciutat</h2>
+        <div class="simulador-caixa revela">
+          <canvas id="simulador" width="900" height="500" role="img" aria-label="Simulació del cel nocturn segons el nivell de contaminació lumínica"></canvas>
+          <div class="control-bortle targeta">
+            <label for="bortle">Nivell a l'escala de Bortle</label>
+            <input type="range" id="bortle" min="1" max="9" step="1" value="8">
+            <div class="extrems"><span>1 · Cel fosc</span><span>9 · Ciutat</span></div>
+            <p id="bortle-nivell" aria-live="polite"></p>
+            <p id="bortle-descripcio"></p>
+            <p id="bortle-estrelles"></p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="seccio alterna">
+    <section class="seccio">
+      <div class="contenidor graella">
+        <article class="targeta revela"><div class="icona" aria-hidden="true">⬇️</div><h3>Il·luminar cap avall</h3><p>Fanals apantallats que no envien llum per sobre de l'horitzontal.</p></article>
+        <article class="targeta revela"><div class="icona" aria-hidden="true">🎚️</div><h3>Regular la intensitat</h3><p>Sensors i horaris que redueixen la llum quan no hi passa ningú.</p></article>
+        <article class="targeta revela"><div class="icona" aria-hidden="true">🟠</div><h3>Llum càlida</h3><p>Temperatures de color per sota de 3000 K, que es dispersen menys a l'atmosfera.</p></article>
+      </div>
+    </section>
+
+    <section class="seccio">
       <div class="contenidor">
-        <h2>Preguntes freqüents</h2>
-        <div class="faq">
+        <h2 class="revela">Preguntes freqüents</h2>
+        <div class="faq revela">
           <button class="faq-pregunta" type="button" aria-expanded="false" aria-controls="r1">Per què és un problema si no m'interessa l'astronomia?</button>
-          <div class="faq-resposta" id="r1" hidden>
-            <p>La llum innecessària és energia malbaratada i emissions de CO₂. També afecta aus migratòries, insectes i el nostre son.</p>
-          </div>
+          <div class="faq-resposta" id="r1" hidden><p>La llum innecessària és energia malbaratada i emissions de CO₂. També afecta aus migratòries, insectes i el nostre son.</p></div>
           <button class="faq-pregunta" type="button" aria-expanded="false" aria-controls="r2">Què pot fer una ciutat intel·ligent?</button>
-          <div class="faq-resposta" id="r2" hidden>
-            <p>Fer servir fanals que només il·luminin cap avall, regular la intensitat segons l'hora i la presència de persones, i triar llum càlida (per sota de 3000 K).</p>
-          </div>
+          <div class="faq-resposta" id="r2" hidden><p>Fer servir fanals que només il·luminin cap avall, regular la intensitat segons l'hora i la presència de persones, i triar llum càlida.</p></div>
           <button class="faq-pregunta" type="button" aria-expanded="false" aria-controls="r3">Hi ha cap llei a Catalunya?</button>
-          <div class="faq-resposta" id="r3" hidden>
-            <p>Sí: la Llei 6/2001 d'ordenació ambiental de l'enllumenat per a la protecció del medi nocturn, que classifica el territori en zones segons el grau de protecció.</p>
-          </div>
+          <div class="faq-resposta" id="r3" hidden><p>Sí: la Llei 6/2001 d'ordenació ambiental de l'enllumenat per a la protecció del medi nocturn, que classifica el territori en zones segons el grau de protecció.</p></div>
           <button class="faq-pregunta" type="button" aria-expanded="false" aria-controls="r4">On puc veure un cel fosc a prop de Barcelona?</button>
-          <div class="faq-resposta" id="r4" hidden>
-            <p>Al Montseny, al Montsec (Parc Astronòmic) o al Prepirineu. A la ciutat, els millors llocs són els punts alts com el Turó de la Rovira o Collserola.</p>
-          </div>
+          <div class="faq-resposta" id="r4" hidden><p>Al Montseny, al Montsec (Parc Astronòmic) o al Prepirineu. A la ciutat, els millors llocs són els punts alts com el Turó de la Rovira o Collserola.</p></div>
         </div>
       </div>
     </section>
   </main>
   <footer>
     <div class="contenidor">
-      <p>Cel Fosc BCN · Projecte final PAI 2026–2027 · Grau de Gestió de Ciutats Intel·ligents i Sostenibles (UAB)</p>
-      <p>Versió feta a mà amb HTML, CSS i JavaScript. Versió CMS: WordPress.com.</p>
+      <p><strong>Cel Fosc BCN</strong> · Projecte final PAI 2026–2027 · Grau de Gestió de Ciutats Intel·ligents i Sostenibles (UAB)</p>
+      <p>Manex Pascual Vélez i Arnau Sánchez García · Versió feta a mà amb HTML, CSS i JavaScript · <a href="https://celfoscbcn.wordpress.com/">Versió WordPress.com</a></p>
     </div>
   </footer>
 </body>

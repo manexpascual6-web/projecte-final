@@ -102,11 +102,14 @@ Funciona:
 - Quatre pàgines amb menú comú: Inici, Què observar, Contaminació lumínica i Contacte.
 - Fitxers organitzats en `css/`, `js/` i `img/`.
 - Disseny responsive, amb menú desplegable al mòbil.
-- Interactivitat amb JavaScript: filtre d'objectes celestes per tipus i preguntes freqüents desplegables.
+- Fons animat (`js/cel.js`): cel estrellat en un `<canvas>` amb tres capes de paral·laxi que segueixen el ratolí i el scroll, estrelles que parpellegen, estrelles fugaces i nebuloses animades amb CSS.
+- **Fase de la Lluna d'avui**, calculada amb JavaScript a partir del cicle lunar de 29,53 dies i dibuixada en un canvas.
+- **Simulador de contaminació lumínica**: un control lliscant (escala de Bortle 1–9) redibuixa el cel de la ciutat i mostra com desapareixen les estrelles i la Via Làctia.
+- Filtre d'objectes celestes amb animació d'entrada, preguntes freqüents desplegables, animacions en fer scroll (IntersectionObserver) i capçalera que s'encongeix.
+- Accessibilitat: si el sistema té activat «reduir moviment» (`prefers-reduced-motion`), les animacions es desactiven.
 
 Pendent:
 - Ampliar els continguts i fer-los coherents amb les entrades de WordPress.
-- Afegir imatges reals amb llicència lliure.
 - Revisar el contrast i la navegació amb teclat.
 
 ## Fonts i eines

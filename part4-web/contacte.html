@@ -7,9 +7,12 @@
   <title>Contacte | Cel Fosc BCN</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estils.css">
+  <script src="js/cel.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <div class="fons-nebulosa" aria-hidden="true"></div>
+  <canvas id="cel" aria-hidden="true"></canvas>
   <header class="capcalera">
     <div class="contenidor">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt=""> Cel Fosc BCN</a>
@@ -26,25 +29,28 @@
   </header>
   <main>
     <section class="capcalera-pagina">
-      <div class="contenidor">
+      <div class="contenidor revela">
         <span class="etiqueta">Participa</span>
-        <h1>Contacte i nits d'observació</h1>
+        <h1><span class="degradat">Contacte i nits d'observació</span></h1>
         <p class="subtitol">Organitzem sessions gratuïtes per aprendre a reconèixer el cel des de la ciutat.</p>
       </div>
     </section>
 
     <section class="seccio">
       <div class="contenidor graella">
-        <article class="targeta">
+        <article class="targeta revela">
+          <div class="icona" aria-hidden="true">📝</div>
           <h3>Inscripció</h3>
           <p>Per apuntar-te a una nit d'observació, omple el formulari d'inscripció (Part 1 del projecte).</p>
           <a class="boto" href="../part1-formulari/index.html">Obre el formulari</a>
         </article>
-        <article class="targeta">
+        <article class="targeta revela">
+          <div class="icona" aria-hidden="true">📍</div>
           <h3>On ens trobem</h3>
           <p>Turó de la Rovira (Bunkers del Carmel), Barcelona.<br>Primer divendres de cada mes, a les 21 h (a l'hivern, a les 19 h).</p>
         </article>
-        <article class="targeta">
+        <article class="targeta revela">
+          <div class="icona" aria-hidden="true">✉️</div>
           <h3>Escriu-nos</h3>
           <p>Correu de contacte (fictici): <a href="mailto:info@celfoscbcn.example">info@celfoscbcn.example</a></p>
         </article>
@@ -53,8 +59,8 @@
   </main>
   <footer>
     <div class="contenidor">
-      <p>Cel Fosc BCN · Projecte final PAI 2026–2027 · Grau de Gestió de Ciutats Intel·ligents i Sostenibles (UAB)</p>
-      <p>Versió feta a mà amb HTML, CSS i JavaScript. Versió CMS: WordPress.com.</p>
+      <p><strong>Cel Fosc BCN</strong> · Projecte final PAI 2026–2027 · Grau de Gestió de Ciutats Intel·ligents i Sostenibles (UAB)</p>
+      <p>Manex Pascual Vélez i Arnau Sánchez García · Versió feta a mà amb HTML, CSS i JavaScript · <a href="https://celfoscbcn.wordpress.com/">Versió WordPress.com</a></p>
     </div>
   </footer>
 </body>
