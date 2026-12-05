@@ -13,8 +13,8 @@ Projecte final de **Programació d'Aplicacions a Internet (PAI)** · Grau de Ges
 
 ## Enllaços
 
-- Repositori GitHub: aquest mateix repositori.
-- Web WordPress.com (Part 3): _(URL pendent d'afegir)_
+- Repositori GitHub: https://github.com/manexpascual6-web/projecte-final
+- Web WordPress.com (Part 3): https://celfoscbcn.wordpress.com/
 
 ## Estructura del repositori
 
@@ -82,13 +82,19 @@ Pendent:
 
 ### Part 3 · WordPress.com
 
-- Lloc creat amb el pla gratuït i un tema gratuït.
-- Té l'estructura inicial de pàgines (Inici, Què observar, Contaminació lumínica, Contacte).
+URL: https://celfoscbcn.wordpress.com/ (pla gratuït, tema gratuït **Assembler**, lloc publicat).
+
+Funciona:
+- Títol i descripció del lloc, logotip i icona propis. Capçalera i peu personalitzats.
+- Pàgines: Inici (portada estàtica), Què observar, Contaminació lumínica, Notícies (pàgina d'entrades) i Contacte (amb formulari de Jetpack).
+- Dues categories pròpies: **Observació** i **Contaminació lumínica**.
+- Tres entrades amb text i imatge, assignades a les categories.
+- Menú de navegació amb les pàgines i un submenú de categories.
 
 Pendent:
-- Completar les categories pròpies (mínim dues).
-- Afegir les tres entrades amb imatges.
-- Acabar de personalitzar el tema.
+- Ampliar els continguts de les entrades.
+- Revisar la llengua de la interfície del tema: alguns textos surten en anglès.
+- Els colors personalitzats del tema requereixen un pla de pagament, i l'enunciat no ho permet. S'ha mantingut l'estil per defecte i s'ha personalitzat el contingut.
 
 ### Part 4 · Web des de zero
 
